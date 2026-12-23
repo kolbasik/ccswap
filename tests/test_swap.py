@@ -1,6 +1,7 @@
 import json
 import os
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -171,6 +172,16 @@ class SwapTest(unittest.TestCase):
         self.swap.hook({**self.hit(1), "transcript_path": "/nonexistent"})
         # Assert
         self.assertEqual(self.swap.state()["until"], T0 + 1800)
+
+    def test_hook_finds_reset_when_system_encoding_is_not_utf8(self):
+        # Arrange
+        self.swap.patch(main=None)
+        env = {**os.environ, "CLAUDE_CONFIG_DIR": str(self.dir), "CCSWAP_TEST_TOKENS": str(self.store.folder), "PYTHONIOENCODING": "cp1252"}
+        payload = json.dumps(self.hit(T0 + 3600), ensure_ascii=False).encode("utf-8")
+        # Act
+        subprocess.run([sys.executable, "-c", "import ccswap; ccswap.main()", "hook"], input=payload, env=env, check=True, capture_output=True)
+        # Assert
+        self.assertEqual(self.swap.state()["until"], T0 + 3600)
 
     def test_other_errors_do_not_switch(self):
         # Arrange

@@ -550,7 +550,7 @@ def run(verb="status", *args):
         swap.off()
         return swap.status()
     if verb == "hook":
-        return swap.hook(json.load(sys.stdin))
+        return swap.hook(json.loads(sys.stdin.buffer.read()))  # UTF-8, whatever the system encoding
     interactive = {"setup": setup, "main": choose_main, "add": add, "uninstall": uninstall}
     plain = {"status": swap.status, "check": swap.check, "helper": swap.helper, "remove": swap.remove}
     most = {"add": 1, "check": 1, "helper": 1, "remove": 1}.get(verb, 0)
