@@ -1,0 +1,19 @@
+[project]
+name = "ccswap"
+version = "0.1.0"
+description = "Use a second Claude account in Claude Code while the main one is at its usage limit, and switch back after the reset"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ccswap = "ccswap:main"
+
+[project.urls]
+Repository = "https://github.com/kolbasik/ccswap"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
